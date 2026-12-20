@@ -2,7 +2,7 @@ import caseData from "../data/cases.json" with { type: "json" };
 let clinicalCase = caseData[0];
 const state = { revealed: 0, diagnosis: null, nextStep: null, submitted: false, chatHistory: [] };
 // Set this to your deployed Cloudflare Worker URL ending in /chat. Never put an API key here.
-const AI_API_URL = "";
+const AI_API_URL = "https://clinsim-ai-patient.kazmyswnya258.workers.dev/chat";
 const $ = (id) => document.getElementById(id);
 const findingsEl=$("findings"), diagnosisEl=$("diagnosis-options"), nextEl=$("next-options"), picker=$("case-picker");
 const digits=(v)=>String(v).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
