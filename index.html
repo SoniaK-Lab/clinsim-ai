@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102a43" />
+    <meta name="description" content="ClinSim AI — interactive clinical reasoning practice for medical education." />
+    <title>ClinSim AI | Clinical Simulation Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="ClinSim AI home">
+          <span class="brand-mark">C<span>+</span></span>
+          <span>ClinSim <b>AI</b><small>CLINICAL SIMULATION LAB</small></span>
+        </a>
+        <div class="topbar-right"><span class="live-dot"></span><span>LEARNING ENVIRONMENT</span><span class="avatar">S</span></div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">PRACTICE • REFLECT • IMPROVE</p>
+            <h1>Think like a clinician.<br /><em>Learn in a safe space.</em></h1>
+            <p class="intro-copy">Work through a virtual patient case, make decisions, and receive structured feedback on your clinical reasoning.</p>
+          </div>
+          <div class="session-card"><span class="session-icon">✳</span><div><b>Training session</b><small>Foundations · Internal Medicine</small></div><span class="session-status">DEMO</span></div>
+        </section>
+
+        <div class="workspace">
+          <section class="case-column">
+            <div class="section-heading"><div><p class="eyebrow">CASE 001 · INTERNAL MEDICINE</p><h2 id="case-title">A patient with chest discomfort</h2></div><span class="difficulty">FOUNDATION</span></div>
+            <div class="patient-card">
+              <div class="patient-icon">♙</div>
+              <div class="patient-info"><b id="patient-name">Alex Morgan</b><span id="patient-meta">52 years · Adult · Fictional case</span></div>
+              <span class="patient-tag">VIRTUAL PATIENT</span>
+            </div>
+            <div class="case-panel">
+              <div class="panel-label"><span class="panel-dot"></span> PRESENTING COMPLAINT</div>
+              <p id="presentation" class="presentation"></p>
+              <div class="divider"></div>
+              <div class="panel-label">AVAILABLE INFORMATION</div>
+              <div id="findings" class="findings"></div>
+              <button id="reveal-btn" class="secondary-button" type="button">＋ Reveal next finding</button>
+            </div>
+            <div class="decision-panel">
+              <div class="decision-title"><div><p class="eyebrow">YOUR CLINICAL REASONING</p><h3>What is your working diagnosis?</h3></div><span class="step-count">STEP 01 / 02</span></div>
+              <div id="diagnosis-options" class="option-list" role="group" aria-label="Working diagnosis options"></div>
+              <div class="decision-title next-title"><div><p class="eyebrow">NEXT STEP</p><h3>What should happen next in this learning scenario?</h3></div></div>
+              <div id="next-options" class="option-list" role="group" aria-label="Next step options"></div>
+              <button id="submit-btn" class="primary-button" type="button" disabled>Submit reasoning <span>→</span></button>
+              <p class="helper-text">Choose one answer in each section to unlock feedback.</p>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <div class="progress-card">
+              <div class="progress-head"><span>YOUR PROGRESS</span><b id="progress-label">0% complete</b></div>
+              <div class="progress-track"><span id="progress-bar"></span></div>
+              <div class="progress-stats"><div><b id="revealed-count">0</b><small>Findings viewed</small></div><div><b id="decision-count">0/2</b><small>Decisions made</small></div></div>
+            </div>
+            <div class="objective-card"><div class="objective-icon">◎</div><p class="eyebrow">LEARNING OBJECTIVE</p><h3>Build a safe initial approach</h3><p>Practice identifying risk, organizing a differential diagnosis, and prioritizing an appropriate assessment.</p></div>
+            <div class="feedback-card"><p class="eyebrow">REFLECTION PROMPT</p><p>Which additional history question would most change your assessment?</p><span>Take a moment to explain your reasoning.</span></div>
+            <div class="safety-note"><span>ⓘ</span><p><b>Simulation only</b><br />Fictional educational content. Not for real-world diagnosis or treatment.</p></div>
+          </aside>
+        </div>
+
+        <section id="feedback" class="feedback-result" hidden aria-live="polite">
+          <div class="result-header"><span class="result-check">✓</span><div><p class="eyebrow">CASE REVIEW</p><h2>Your learning feedback</h2></div></div>
+          <div id="feedback-content"></div>
+          <button id="reset-btn" class="secondary-button" type="button">↻ Restart case</button>
+        </section>
+      </main>
+      <footer><span>CLINSIM AI · MEDICAL EDUCATION PROTOTYPE</span><span>Designed for learning. Reviewed by educators before clinical deployment.</span></footer>
+    </div>
+  </body>
+</html>
