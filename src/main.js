@@ -3,7 +3,7 @@ let clinicalCase = caseData[0];
 const state = { revealed: 0, diagnosis: null, nextStep: null, submitted: false };
 const $ = (id) => document.getElementById(id);
 const findingsEl=$("findings"), diagnosisEl=$("diagnosis-options"), nextEl=$("next-options"), picker=$("case-picker");
-const digits=(v)=>String(v).replace(/\\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const digits=(v)=>String(v).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 function renderLibrary(){
  picker.innerHTML="";
  caseData.forEach((item,index)=>{const opt=document.createElement("option");opt.value=item.id;opt.textContent=(index+1)+". "+item.title+" · "+item.level;picker.append(opt);});
