@@ -80,7 +80,7 @@ async function askPatient(question){
 function resetCase(scroll=true){
  state.revealed=0;state.diagnosis=null;state.nextStep=null;state.submitted=false;state.chatHistory=[];$("feedback").hidden=true;$("submit-btn").textContent="ثبت تصمیم‌ها ←";
  $("case-title").textContent=clinicalCase.title;$("patient-name").textContent=clinicalCase.patient.name;$("patient-meta").textContent=clinicalCase.patient.meta;$("presentation").textContent=clinicalCase.presentation;
- $("revealed-count").textContent="۰";$("chat-messages").innerHTML="";addChatMessage("patient","سلام. ممنون که به صحبت‌هایم گوش می‌دهید. چه چیزی می‌خواهید درباره وضعیت من بدانید؟");renderLibrary();renderFindings();renderOptions(diagnosisEl,clinicalCase.diagnoses,"diagnosis");renderOptions(nextEl,clinicalCase.nextSteps,"nextStep");updateProgress();if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+ $("revealed-count").textContent="۰";$("chat-messages").innerHTML="";document.querySelector(".chat-online").textContent=AI_API_URL?"● بیمار مجازی با هوش مصنوعی":"● حالت آزمایشی؛ هوش مصنوعی هنوز متصل نیست";addChatMessage("patient","سلام. ممنون که به صحبت‌هایم گوش می‌دهید. چه چیزی می‌خواهید درباره وضعیت من بدانید؟");renderLibrary();renderFindings();renderOptions(diagnosisEl,clinicalCase.diagnoses,"diagnosis");renderOptions(nextEl,clinicalCase.nextSteps,"nextStep");updateProgress();if(scroll)window.scrollTo({top:0,behavior:"smooth"});
 }
 picker.addEventListener("change",()=>{clinicalCase=caseData.find(c=>c.id===picker.value)||caseData[0];resetCase();});
 $("reveal-btn").addEventListener("click",()=>{if(state.revealed<clinicalCase.findings.length)state.revealed++;renderFindings();});
