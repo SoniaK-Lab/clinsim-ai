@@ -1,34 +1,31 @@
 [
   {
-    "id": "IM-001",
-    "title": "A patient with chest discomfort",
-    "patient": {
-      "name": "Alex Morgan",
-      "meta": "52 years · Adult · Fictional case"
-    },
-    "presentation": "A 52-year-old adult attends an outpatient teaching clinic describing intermittent central chest pressure over the past two weeks. The discomfort has occurred while walking briskly and settles after a few minutes of rest. The patient is currently comfortable.",
-    "findings": [
-      { "label": "Symptom character", "value": "Pressure-like discomfort in the centre of the chest; no sharp or pleuritic quality reported." },
-      { "label": "Associated symptoms", "value": "Mild breathlessness during episodes. No reported syncope. Ask about sweating, nausea, radiation, and symptom progression." },
-      { "label": "Relevant history", "value": "History includes hypertension and elevated cholesterol. A first-degree relative had coronary disease." },
-      { "label": "Initial observations", "value": "The patient is comfortable at rest. A real clinical assessment would require prompt vital signs, focused examination, and appropriate escalation." }
+    "id":"IM-001",
+    "title":"بیمار با احساس ناراحتی قفسه سینه",
+    "patient":{"name":"آرمان مرادی","meta":"۵۲ سال · بزرگسال · سناریوی فرضی"},
+    "presentation":"بیمار ۵۲ ساله‌ای به درمانگاه آموزشی مراجعه کرده و از احساس فشار متناوب در مرکز قفسه سینه طی دو هفته گذشته می‌گوید. این ناراحتی هنگام پیاده‌روی سریع ایجاد شده و پس از چند دقیقه استراحت فروکش می‌کند. بیمار در حال حاضر بدون علامت است.",
+    "findings":[
+      {"label":"ویژگی علامت","value":"احساس فشار در مرکز قفسه سینه؛ درد تیز یا وابسته به تنفس گزارش نشده است."},
+      {"label":"علائم همراه","value":"تنگی نفس خفیف هنگام حمله‌ها وجود دارد. سنکوپ گزارش نشده است. درباره تعریق، تهوع، انتشار درد و روند تغییر علائم سؤال کنید."},
+      {"label":"سابقه مرتبط","value":"سابقه پرفشاری خون و افزایش کلسترول وجود دارد. یکی از بستگان درجه‌یک سابقه بیماری عروق کرونر داشته است."},
+      {"label":"ارزیابی اولیه","value":"بیمار در حالت استراحت راحت است. ارزیابی واقعی به بررسی به‌موقع علائم حیاتی، معاینه هدفمند و ارجاع یا تشدید مراقبت متناسب نیاز دارد."}
     ],
-    "diagnoses": [
-      { "id": "stable-angina", "label": "Possible stable angina (myocardial ischaemia)" },
-      { "id": "reflux", "label": "Gastro-oesophageal reflux" },
-      { "id": "musculoskeletal", "label": "Musculoskeletal chest wall pain" },
-      { "id": "anxiety", "label": "Anxiety-related symptoms" }
+    "diagnoses":[
+      {"id":"stable-angina","label":"آنژین پایدار احتمالی (ایسکمی میوکارد)"},
+      {"id":"reflux","label":"رفلاکس معده به مری"},
+      {"id":"musculoskeletal","label":"درد عضلانی‌اسکلتی دیواره قفسه سینه"},
+      {"id":"anxiety","label":"علائم مرتبط با اضطراب"}
     ],
-    "bestDiagnosis": "stable-angina",
-    "diagnosisRationale": "Exertional central pressure that settles with rest, alongside cardiovascular risk factors, makes myocardial ischaemia an important working possibility. This is not a confirmed diagnosis; alternative causes remain possible and urgent causes must be considered in real care.",
-    "nextSteps": [
-      { "id": "assess-urgency", "label": "Assess for red flags and urgency; arrange appropriate prompt clinical assessment" },
-      { "id": "reassure", "label": "Reassure and discharge without further assessment" },
-      { "id": "empirical-reflux", "label": "Start reflux treatment as the only next step" },
-      { "id": "exercise-test-now", "label": "Send the patient directly for strenuous exercise without assessment" }
+    "bestDiagnosis":"stable-angina",
+    "diagnosisRationale":"فشار مرکزی قفسه سینه که با فعالیت ایجاد و با استراحت برطرف می‌شود، همراه با عوامل خطر قلبی‌عروقی، ایسکمی میوکارد را به یک احتمال مهم در تشخیص کاری تبدیل می‌کند. این تشخیص قطعی نیست؛ علل دیگر همچنان مطرح‌اند و در مراقبت واقعی باید علل فوری و خطرناک نیز بررسی شوند.",
+    "nextSteps":[
+      {"id":"assess-urgency","label":"بررسی علائم هشدار و فوریت؛ هماهنگی برای ارزیابی بالینی مناسب و به‌موقع"},
+      {"id":"reassure","label":"اطمینان‌بخشی و ترخیص بدون ارزیابی بیشتر"},
+      {"id":"empirical-reflux","label":"شروع درمان رفلاکس به‌عنوان تنها اقدام بعدی"},
+      {"id":"exercise-test-now","label":"فرستادن مستقیم بیمار برای فعالیت ورزشی شدید، بدون ارزیابی"}
     ],
-    "bestNextStep": "assess-urgency",
-    "nextStepRationale": "Chest discomfort potentially related to myocardial ischaemia warrants structured assessment and consideration of urgent causes. In real practice, the pathway depends on current symptoms, observations, local protocols, and clinician judgment. This educational case intentionally avoids prescribing a patient-specific test or treatment.",
-    "keyLearning": "Key learning: recognize exertional chest pressure as a potentially important symptom, avoid premature closure, and prioritize safety and appropriate assessment before settling on a benign explanation."
+    "bestNextStep":"assess-urgency",
+    "nextStepRationale":"ناراحتی قفسه سینه با احتمال ارتباط با ایسکمی میوکارد، به ارزیابی ساختارمند و توجه به علل خطرناک نیاز دارد. در عمل، مسیر اقدام به علائم فعلی، مشاهدات، پروتکل‌های محلی و قضاوت بالینی وابسته است. این سناریوی آموزشی عمداً آزمایش یا درمان مشخصی را برای یک بیمار واقعی تجویز نمی‌کند.",
+    "keyLearning":"نکته کلیدی: فشار قفسه سینه هنگام فعالیت را علامتی بالقوه مهم در نظر بگیرید، از نتیجه‌گیری زودهنگام پرهیز کنید و پیش از پذیرفتن یک علت خوش‌خیم، ایمنی و ارزیابی مناسب را در اولویت قرار دهید."
   }
 ]
