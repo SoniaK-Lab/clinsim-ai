@@ -35,11 +35,14 @@ function submitCase(){
  const total=document.createElement("p");total.className="key-takeaway";total.textContent="امتیاز این تمرین: "+digits(score)+ " از ۲ تصمیم درست. "+clinicalCase.keyLearning;content.append(total);
  $("feedback").hidden=false;$("feedback").scrollIntoView({behavior:"smooth",block:"start"});$("submit-btn").textContent="سناریو تکمیل شد ✓";updateProgress();
 }
+function addChatMessage(who,message){const bubble=document.createElement("div");bubble.className="chat-bubble "+(who==="patient"?"patient":"student");const label=document.createElement("b");label.textContent=who==="patient"?"بیمار":"شما";const body=document.createElement("p");body.textContent=message;bubble.append(label,body);$("chat-messages").append(bubble);$("chat-messages").scrollTop=$("chat-messages").scrollHeight;}
+function askPatient(question){const q=question.trim();if(!q)return;addChatMessage("student",q);const normalized=q.toLocaleLowerCase("fa");const match=clinicalCase.patientDialogue.find(item=>item.keywords.some(word=>normalized.includes(word.toLocaleLowerCase("fa"))));const answer=match?match.answer:"متوجه منظورتان شدم، اما در اطلاعاتی که فعلاً برای این سناریو دارم پاسخ مشخصی ثبت نشده است. می‌توانید درباره زمان شروع، ویژگی علائم، نشانه‌های همراه، سوابق بیماری، داروها یا حساسیت‌ها سؤال کنید.";addChatMessage("patient",answer);}
 function resetCase(scroll=true){
  state.revealed=0;state.diagnosis=null;state.nextStep=null;state.submitted=false;$("feedback").hidden=true;$("submit-btn").textContent="ثبت تصمیم‌ها ←";
  $("case-title").textContent=clinicalCase.title;$("patient-name").textContent=clinicalCase.patient.name;$("patient-meta").textContent=clinicalCase.patient.meta;$("presentation").textContent=clinicalCase.presentation;
- $("revealed-count").textContent="۰";renderLibrary();renderFindings();renderOptions(diagnosisEl,clinicalCase.diagnoses,"diagnosis");renderOptions(nextEl,clinicalCase.nextSteps,"nextStep");updateProgress();if(scroll)window.scrollTo({top:0,behavior:"smooth"});
+ $("revealed-count").textContent="۰";$("chat-messages").innerHTML="";addChatMessage("patient","سلام. ممنون که به صحبت‌هایم گوش می‌دهید. چه چیزی می‌خواهید درباره وضعیت من بدانید؟");renderLibrary();renderFindings();renderOptions(diagnosisEl,clinicalCase.diagnoses,"diagnosis");renderOptions(nextEl,clinicalCase.nextSteps,"nextStep");updateProgress();if(scroll)window.scrollTo({top:0,behavior:"smooth"});
 }
 picker.addEventListener("change",()=>{clinicalCase=caseData.find(c=>c.id===picker.value)||caseData[0];resetCase();});
 $("reveal-btn").addEventListener("click",()=>{if(state.revealed<clinicalCase.findings.length)state.revealed++;renderFindings();});
+$("chat-form").addEventListener("submit",event=>{event.preventDefault();const input=$("chat-input");askPatient(input.value);input.value="";input.focus();});document.querySelectorAll("[data-question]").forEach(button=>button.addEventListener("click",()=>askPatient(button.dataset.question)));
 $("submit-btn").addEventListener("click",submitCase);$("reset-btn").addEventListener("click",()=>resetCase());resetCase(false);
