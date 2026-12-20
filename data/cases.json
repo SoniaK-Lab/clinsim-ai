@@ -1,0 +1,34 @@
+[
+  {
+    "id": "IM-001",
+    "title": "A patient with chest discomfort",
+    "patient": {
+      "name": "Alex Morgan",
+      "meta": "52 years · Adult · Fictional case"
+    },
+    "presentation": "A 52-year-old adult attends an outpatient teaching clinic describing intermittent central chest pressure over the past two weeks. The discomfort has occurred while walking briskly and settles after a few minutes of rest. The patient is currently comfortable.",
+    "findings": [
+      { "label": "Symptom character", "value": "Pressure-like discomfort in the centre of the chest; no sharp or pleuritic quality reported." },
+      { "label": "Associated symptoms", "value": "Mild breathlessness during episodes. No reported syncope. Ask about sweating, nausea, radiation, and symptom progression." },
+      { "label": "Relevant history", "value": "History includes hypertension and elevated cholesterol. A first-degree relative had coronary disease." },
+      { "label": "Initial observations", "value": "The patient is comfortable at rest. A real clinical assessment would require prompt vital signs, focused examination, and appropriate escalation." }
+    ],
+    "diagnoses": [
+      { "id": "stable-angina", "label": "Possible stable angina (myocardial ischaemia)" },
+      { "id": "reflux", "label": "Gastro-oesophageal reflux" },
+      { "id": "musculoskeletal", "label": "Musculoskeletal chest wall pain" },
+      { "id": "anxiety", "label": "Anxiety-related symptoms" }
+    ],
+    "bestDiagnosis": "stable-angina",
+    "diagnosisRationale": "Exertional central pressure that settles with rest, alongside cardiovascular risk factors, makes myocardial ischaemia an important working possibility. This is not a confirmed diagnosis; alternative causes remain possible and urgent causes must be considered in real care.",
+    "nextSteps": [
+      { "id": "assess-urgency", "label": "Assess for red flags and urgency; arrange appropriate prompt clinical assessment" },
+      { "id": "reassure", "label": "Reassure and discharge without further assessment" },
+      { "id": "empirical-reflux", "label": "Start reflux treatment as the only next step" },
+      { "id": "exercise-test-now", "label": "Send the patient directly for strenuous exercise without assessment" }
+    ],
+    "bestNextStep": "assess-urgency",
+    "nextStepRationale": "Chest discomfort potentially related to myocardial ischaemia warrants structured assessment and consideration of urgent causes. In real practice, the pathway depends on current symptoms, observations, local protocols, and clinician judgment. This educational case intentionally avoids prescribing a patient-specific test or treatment.",
+    "keyLearning": "Key learning: recognize exertional chest pressure as a potentially important symptom, avoid premature closure, and prioritize safety and appropriate assessment before settling on a benign explanation."
+  }
+]
