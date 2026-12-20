@@ -5,3 +5,12 @@ workers_dev = true
 
 [vars]
 ALLOWED_ORIGIN = "https://soniak-lab.github.io"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[otlp]
+binding = "OTLP"
