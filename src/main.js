@@ -1,6 +1,8 @@
 import caseData from "../data/cases.json" with { type: "json" };
 let clinicalCase = caseData[0];
-const state = { revealed: 0, diagnosis: null, nextStep: null, submitted: false };
+const state = { revealed: 0, diagnosis: null, nextStep: null, submitted: false, chatHistory: [] };
+// Set this to your deployed Cloudflare Worker URL ending in /chat. Never put an API key here.
+const AI_API_URL = "";
 const $ = (id) => document.getElementById(id);
 const findingsEl=$("findings"), diagnosisEl=$("diagnosis-options"), nextEl=$("next-options"), picker=$("case-picker");
 const digits=(v)=>String(v).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -37,9 +39,46 @@ function submitCase(){
 }
 function addChatMessage(who,message){const bubble=document.createElement("div");bubble.className="chat-bubble "+(who==="patient"?"patient":"student");const label=document.createElement("b");label.textContent=who==="patient"?"بیمار":"شما";const body=document.createElement("p");body.textContent=message;bubble.append(label,body);$("chat-messages").append(bubble);$("chat-messages").scrollTop=$("chat-messages").scrollHeight;}
 function normalizePersian(value){return value.toLocaleLowerCase("fa").replace(/[ي]/g,"ی").replace(/[ك]/g,"ک").replace(/[ۀة]/g,"ه").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[؟?،؛,.!]/g," ").replace(/\s+/g," ").trim();}
-function askPatient(question){const q=question.trim();if(!q)return;addChatMessage("student",q);const normalized=normalizePersian(q);let bestMatch=null,bestScore=0;clinicalCase.patientDialogue.forEach(item=>{const score=item.keywords.reduce((total,word)=>{const keyword=normalizePersian(word);return total+(keyword.length>1&&normalized.includes(keyword)?Math.max(1,keyword.length):0);},0);if(score>bestScore){bestScore=score;bestMatch=item;}});const answer=bestMatch?bestMatch.answer:"متوجه منظورتان شدم، اما برای این سؤال پاسخ مشخصی در اطلاعات این سناریو ثبت نشده است. می‌توانید درباره زمان شروع، محل و شدت علامت، علائم همراه، سوابق بیماری، داروها یا حساسیت‌ها سؤال کنید.";addChatMessage("patient",answer);}
+function localPatientAnswer(question){const normalized=normalizePersian(question);let bestMatch=null,bestScore=0;clinicalCase.patientDialogue.forEach(item=>{const score=item.keywords.reduce((total,word)=>{const keyword=normalizePersian(word);return total+(keyword.length>1&&normalized.includes(keyword)?Math.max(1,keyword.length):0);},0);if(score>bestScore){bestScore=score;bestMatch=item;}});return bestMatch?bestMatch.answer:"متوجه منظورتان شدم، اما برای این سؤال پاسخ مشخصی در اطلاعات این سناریو ثبت نشده است. می‌توانید درباره زمان شروع، محل و شدت علامت، علائم همراه، سوابق بیماری، داروها یا حساسیت‌ها سؤال کنید.";}
+async function askPatient(question){
+ const q=question.trim();if(!q)return;
+ const status=document.querySelector(".chat-online");
+ addChatMessage("student",q);
+ state.chatHistory.push({role:"user",content:q});
+ if(AI_API_URL){
+   status.textContent="در حال فکر کردن…";
+   try{
+     const response=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+       question:q,
+       caseTitle:clinicalCase.title,
+       patient:clinicalCase.patient,
+       presentation:clinicalCase.presentation,
+       findings:clinicalCase.findings,
+       dialogueFacts:clinicalCase.patientDialogue,
+       history:state.chatHistory.slice(-13,-1)
+     })});
+     const data=await response.json();
+     if(!response.ok)throw new Error(data.error||"سرویس پاسخ‌گو نیست");
+     const answer=String(data.answer||"").trim();
+     if(!answer)throw new Error("پاسخ خالی دریافت شد");
+     addChatMessage("patient",answer);
+     state.chatHistory.push({role:"assistant",content:answer});
+     status.textContent="● بیمار مجازی با هوش مصنوعی";
+     return;
+   }catch(error){
+     console.error("AI patient chat failed:",error);
+     status.textContent="● پاسخ محلی؛ اتصال هوش مصنوعی ناموفق بود";
+     addChatMessage("patient",localPatientAnswer(q)+" (اتصال هوش مصنوعی برقرار نشد؛ این پاسخ از نسخه محلی سناریو است.)");
+     return;
+   }
+ }
+ const answer=localPatientAnswer(q);
+ addChatMessage("patient",answer);
+ state.chatHistory.push({role:"assistant",content:answer});
+ status.textContent="● حالت آزمایشی؛ هوش مصنوعی هنوز متصل نیست";
+}
 function resetCase(scroll=true){
- state.revealed=0;state.diagnosis=null;state.nextStep=null;state.submitted=false;$("feedback").hidden=true;$("submit-btn").textContent="ثبت تصمیم‌ها ←";
+ state.revealed=0;state.diagnosis=null;state.nextStep=null;state.submitted=false;state.chatHistory=[];$("feedback").hidden=true;$("submit-btn").textContent="ثبت تصمیم‌ها ←";
  $("case-title").textContent=clinicalCase.title;$("patient-name").textContent=clinicalCase.patient.name;$("patient-meta").textContent=clinicalCase.patient.meta;$("presentation").textContent=clinicalCase.presentation;
  $("revealed-count").textContent="۰";$("chat-messages").innerHTML="";addChatMessage("patient","سلام. ممنون که به صحبت‌هایم گوش می‌دهید. چه چیزی می‌خواهید درباره وضعیت من بدانید؟");renderLibrary();renderFindings();renderOptions(diagnosisEl,clinicalCase.diagnoses,"diagnosis");renderOptions(nextEl,clinicalCase.nextSteps,"nextStep");updateProgress();if(scroll)window.scrollTo({top:0,behavior:"smooth"});
 }
